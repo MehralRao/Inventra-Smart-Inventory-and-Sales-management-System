@@ -1,12 +1,12 @@
 # Inventra – Smart Inventory & Sales Management System
 
-Inventra is a web-based **Smart Inventory & Sales Management System** developed as part of the **Database Management System Lab (CSL-220)** at **Bahria University Karachi Campus**. The system is designed to help small retail businesses efficiently manage inventory, sales, customers, and reporting through a secure, role-based platform.
+Inventra is a web-based **Smart Inventory & Sales Management System** developed as part of the Database Management System Lab (CSL-220) at Bahria University Karachi Campus. The system is designed to help small retail businesses efficiently manage inventory, sales, customers, and reporting through a secure, role-based platform.
 
 ---
 
 ## Project Objective
 
-To provide a **cost-effective, user-friendly, and scalable solution** that digitizes inventory and sales operations, reduces manual errors, ensures data integrity, and supports better decision-making using a well-structured relational database.
+To provide a cost-effective, user-friendly, and scalable solution** that digitizes inventory and sales operations, reduces manual errors, ensures data integrity, and supports better decision-making using a well-structured relational database.
 
 ---
 
@@ -59,7 +59,7 @@ Key tables used in the system:
 * **Customers** (CustomerID, Name, Contact)
 * **StockLogs** (Action, Quantity, Date, PerformedBy)
 
-Database integrity is ensured using **foreign keys, triggers, and stored procedures**.
+Database integrity is ensured using foreign keys, triggers, and stored procedures.
 
 ---
 
@@ -89,7 +89,7 @@ Database integrity is ensured using **foreign keys, triggers, and stored procedu
 ---
 
 
-## 📚 Academic Information
+## Academic Information
 
 * **Course:** Database Management System Lab (CSL-220)
 * **Department:** Artificial Intelligence
