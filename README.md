@@ -4,6 +4,28 @@ Inventra is a web-based **Smart Inventory & Sales Management System** developed 
 
 ---
 
+## Application screenshots
+
+### Main login page
+
+![Inventra login](screenshots/01-login.png)
+
+### Admin dashboard
+
+![Inventra admin dashboard](screenshots/02-admin-dashboard.png)
+
+### Inventory manager dashboard
+
+![Inventra inventory manager](screenshots/03-inventory-dashboard.png)
+
+### Sales staff dashboard
+
+![Inventra sales staff](screenshots/04-sales-dashboard.png)
+
+These previews were rendered from the original frontend HTML and assets without a live database connection.
+
+---
+
 ## Project Objective
 
 To provide a cost-effective, user-friendly, and scalable solution** that digitizes inventory and sales operations, reduces manual errors, ensures data integrity, and supports better decision-making using a well-structured relational database.
@@ -122,3 +144,11 @@ This project is licensed under the **MIT License**. You are free to use, modify,
 ---
 
 ⭐ If you find this project useful, consider giving it a star
+
+---
+
+## Project team
+
+**Mehral Arif Rao** — Project member
+
+**Project partners:** Al-Anood Hussain & Ujala Sharief
