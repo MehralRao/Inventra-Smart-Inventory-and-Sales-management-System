@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Edit User Info - Inventra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: url('web blue.jpg') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      padding: 20px;
+      box-sizing: border-box;
+      position: relative;
+    }
+    .branding {
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      color: white;
+      user-select: none;
+    }
+    .branding h1 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: bold;
+      margin: 0;
+      font-size: 28px;
+    }
+    .branding p {
+      margin: 0;
+      font-size: 14px;
+      font-style: italic;
+    }
+    .form-container {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 40px 35px;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 500px;
+      box-sizing: border-box;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+    .form-container h2 {
+      font-family: 'Roboto', sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      margin: 0 0 30px 0;
+      color: #e0e7ff;
+      text-align: center;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    label {
+      display: block;
+      margin-top: 20px;
+      font-weight: 600;
+      color: #cce7ff;
+      font-size: 14px;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px 15px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 20px;
+      font-size: 14px;
+      box-sizing: border-box;
+      color: #333;
+    }
+    input {
+      background: white;
+    }
+    select {
+      appearance: none;
+      background-color: white;
+      background-image: url('data:image/svg+xml;utf8,<svg fill="%23333" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+      background-repeat: no-repeat;
+      background-position: right 15px center;
+      background-size: 16px;
+      cursor: pointer;
+    }
+    button {
+      margin-top: 30px;
+      padding: 14px 0;
+      background: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .footer-text {
+      position: absolute;
+      bottom: 15px;
+      width: 100%;
+      text-align: center;
+      font-size: 12px;
+      color: #99cfff;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="branding">
+    <h1>Inventra</h1>
+    <p>Smart Inventory & Sales Management System</p>
+  </div>
+
+  <div class="form-container">
+    <h2>Edit User Info</h2>
+    <form id="editUserForm">
+      <label for="userId">User ID <span style="color: red;">*</span></label>
+      <input type="number" id="userId" placeholder="Enter user ID" required />
+
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="Enter full name" />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Enter email address" />
+
+      <label for="role">Role</label>
+      <select id="role">
+        <option value="" disabled selected>Select Role</option>
+        <option value="sales_staff">Sales Staff</option>
+        <option value="inventory_manager">Inventory Manager</option>
+      </select>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter new password (optional)" />
+
+      <button type="submit">Update User</button>
+    </form>
+  </div>
+
+  <div class="footer-text">
+    © 2025 Bahria University, Karachi Campus
+  </div>
+
+  <script>
+    document.getElementById('editUserForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const userId = document.getElementById('userId').value.trim();
+      const username = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const role = document.getElementById('role').value;
+      const password = document.getElementById('password').value;
+
+      if (!userId) {
+        alert('User ID is required');
+        return;
+      }
+
+      const data = {};
+      if (username) data.username = username;
+      if (email) data.email = email;
+      if (role) data.role = role;
+      if (password) data.password = password;
+
+      if (Object.keys(data).length === 0) {
+        alert('Please fill at least one field to update');
+        return;
+      }
+
+      try {
+        const response = await fetch(`http://localhost:3000/api/admin/editUser`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+    id: userId,
+    username,
+    email,
+    role
+  })
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          alert('User updated successfully!');
+          // Optionally reset form or redirect
+          // e.g. document.getElementById('editUserForm').reset();
+        } else {
+          alert(result.message || 'Failed to update user.');
+        }
+ // Redirect to admin login page after successful signup
+        window.location.href = 'admin.html';  // Change this path if needed
+      } catch (error) {
+        alert('Error connecting to server. Check console for details.');
+        console.error(error);
+      }
+    });
+  </script>
+</body>
+</html>

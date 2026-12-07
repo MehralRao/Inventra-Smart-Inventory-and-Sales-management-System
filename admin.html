@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inventra Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: url('web blue.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      min-height: 100vh;
+    }
+
+    .branding {
+      position: fixed;
+      top: 20px;
+      left: 30px;
+      text-align: left;
+      color: white;
+      z-index: 1000;
+    }
+
+    .branding h1 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: bold;
+      font-size: 32px;
+      margin: 0;
+      line-height: 1;
+    }
+
+    .branding p {
+      margin: 0;
+      font-size: 14px;
+      font-style: italic;
+      opacity: 0.85;
+    }
+
+    /* New admin profile + logout container */
+    .admin-topbar {
+      position: fixed;
+      top: 20px;
+      right: 30px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 10px 15px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      font-size: 14px;
+      z-index: 1100;
+    }
+
+    .admin-info {
+      color: #b3e5ff;
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: right;
+    }
+
+    .admin-info div {
+      white-space: nowrap;
+    }
+
+    .logout-btn {
+      background-color: #28a745; /* green */
+      border: none;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+      user-select: none;
+    }
+
+    .logout-btn:hover {
+      background-color: #218838;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 20px 40px;
+      font-size: 26px;
+      font-weight: 700;
+      text-align: center;
+      margin: 120px auto 20px auto;
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+      max-width: 900px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 0 20px 40px 20px;
+    }
+
+    .dashboard-section {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      backdrop-filter: blur(8px);
+    }
+
+    h2 {
+      font-size: 22px;
+      margin-bottom: 16px;
+      color: #b3e5ff;
+    }
+
+    .dashboard-section ul {
+      list-style: none;
+      padding-left: 20px;
+    }
+
+    .dashboard-section ul li {
+      margin-bottom: 10px;
+      position: relative;
+      padding-left: 15px;
+    }
+
+    .dashboard-section ul li::before {
+      content: "•";
+      color: #4fc3f7;
+      font-size: 20px;
+      position: absolute;
+      left: 0;
+      top: -2px;
+    }
+
+    .dashboard-section ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .dashboard-section ul li a:hover {
+      color: #4fc3f7;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        font-size: 20px;
+        padding: 15px;
+        margin-top: 140px;
+      }
+
+      .admin-topbar {
+        flex-direction: column;
+        right: 20px;
+        top: 15px;
+        gap: 8px;
+        font-size: 12px;
+      }
+
+      .admin-info {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="branding">
+    <h1>Inventra</h1>
+    <p>Smart Inventory & Sales Management System</p>
+  </div>
+
+  <div class="admin-topbar">
+    <div class="admin-info">
+      <div><strong>Admin:</strong> John Doe</div>
+      <div>john.doe@example.com</div>
+    </div>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+
+  <header>Admin Dashboard</header>
+
+  <main>
+    <section class="dashboard-section">
+      <h2>User Management</h2>
+      <ul>
+        <li><a href="view-users.html">View all users</a></li>
+        <li><a href="add-user.html">Add new user</a></li>
+        <li><a href="edit-roles.html">Edit user details</a></li>
+        
+      </ul>
+    </section>
+
+    <section class="dashboard-section">
+      <h2>Inventory Overview</h2>
+      <ul>
+        <li><a href="check_stock.html">View all products</a></li>
+       
+      </ul>
+    </section>
+
+    <section class="dashboard-section">
+      <h2>Sales Overview</h2>
+      <ul>
+        <li><a href="sales-reports.html">View sales reports</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    function logout() {
+      // For now just simulate logout by redirecting to login page
+      alert('Logging out...');
+      window.location.href = 'project.html';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Staff Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: url('web blue.jpg') no-repeat center center fixed;
+      background-size: cover;
+      height: 100vh;
+      color: white;
+    }
+    .branding {
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      color: white;
+    }
+    .branding h1 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: bold;
+      margin: 0;
+      font-size: 28px;
+    }
+    .branding p {
+      margin: 0;
+      font-size: 14px;
+      font-style: italic;
+    }
+    .user-info {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      text-align: right;
+      color: white;
+      font-size: 14px;
+    }
+    .user-name {
+      font-weight: bold;
+      display: block;
+    }
+    .dashboard {
+      margin-top: 120px;
+      padding: 30px;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 10px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .dashboard h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .sales-summary {
+      background-color: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+    }
+    .sales-summary h3 {
+      margin-top: 0;
+    }
+    .dashboard ul {
+      list-style: none;
+      padding: 0;
+    }
+    .dashboard ul li {
+      background-color: rgba(255,255,255,0.1);
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+    }
+    .dashboard ul li a {
+      color: white;
+      text-decoration: none;
+      display: block;
+    }
+    .dashboard ul li:hover {
+      background-color: rgba(255,255,255,0.2);
+    }
+    .logout-container {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .logout-btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #ff4d4d;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="branding">
+    <h1>Inventra</h1>
+    <p>Smart Inventory & Sales Management System</p>
+  </div>
+
+  <div class="user-info">
+    <span class="user-name">Ali Ahmed</span>
+    <span class="user-role">Sales Staff</span>
+  </div>
+
+  <div class="dashboard">
+    <h2>Sales Staff Dashboard</h2>
+
+    <div class="sales-summary">
+      <h3>Today's Sales Summary</h3>
+      <p><strong>Total Sales:</strong> Rs. 12,000</p>
+      <p><strong>Products Sold:</strong> 24 items</p>
+      <p><strong>Top Product:</strong> Product X</p>
+    </div>
+
+    <ul>
+      <li><a href="create_invoice.html">Create Sales Invoice</a></li>
+      <li><a href="view-sales.html">View Past Sales</a></li>
+      <li><a href="check_stock.html">Check Stock Availability</a></li>
+      <li><a href="customer_info.html">Manage Customer Information</a></li>
+    </ul>
+
+    <div class="logout-container">
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <script>
+    function logout() {
+      window.location.href = "project.html";
+    }
+  </script>
+</body>
+</html>

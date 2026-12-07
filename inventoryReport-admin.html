@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inventory Report</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: url('web blue.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      min-height: 100vh;
+      padding: 80px 20px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .branding {
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      color: white;
+    }
+    .branding h1 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: bold;
+      margin: 0;
+      font-size: 28px;
+    }
+    .branding p {
+      margin: 0;
+      font-size: 14px;
+      font-style: italic;
+    }
+    .report-container {
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 30px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 900px;
+      box-sizing: border-box;
+    }
+    h2 {
+      margin-bottom: 20px;
+      font-size: 26px;
+      font-weight: 700;
+      color: white;
+    }
+    .filters {
+      margin-bottom: 20px;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .filters input[type="text"],
+    .filters select {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      flex: 1;
+      min-width: 150px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      color: white;
+    }
+    th, td {
+      border: 1px solid #ffffff33;
+      padding: 12px 10px;
+      text-align: left;
+    }
+    th {
+      background-color: rgba(255,255,255,0.1);
+      color: #66ccff;
+      font-weight: 600;
+    }
+    .status-ok {
+      color: #4CAF50;
+      font-weight: 600;
+    }
+    .status-reorder {
+      color: #FFC107;
+      font-weight: 600;
+    }
+    .status-low {
+      color: #F44336;
+      font-weight: 600;
+    }
+    .footer-text {
+      position: absolute;
+      bottom: 15px;
+      font-size: 12px;
+      color: white;
+      text-align: center;
+      width: 100%;
+    }
+    @media (max-width: 600px) {
+      .filters {
+        flex-direction: column;
+      }
+      .filters input[type="text"],
+      .filters select {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="branding">
+    <h1>Inventra</h1>
+    <p>Smart Inventory & Sales Management System</p>
+  </div>
+
+  <div class="report-container">
+    <h2>Inventory Report</h2>
+    
+    <div class="filters">
+      <input type="text" id="searchInput" placeholder="Search by product name..." />
+      <select id="categoryFilter">
+        <option value="">All Categories</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Apparel">Apparel</option>
+        <option value="Food">Food</option>
+        <option value="Stationery">Stationery</option>
+      </select>
+      <select id="statusFilter">
+        <option value="">All Statuses</option>
+        <option value="OK">OK</option>
+        <option value="Reorder">Reorder</option>
+        <option value="Low">Low</option>
+      </select>
+    </div>
+
+    <table id="inventoryTable">
+      <thead>
+        <tr>
+          <th>Product Name</th>
+          <th>Category</th>
+          <th>Quantity</th>
+          <th>Reorder Level</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Rows will be inserted here dynamically -->
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer-text">
+    © 2025 Bahria University, Karachi Campus
+  </div>
+
+<script>
+  const searchInput = document.getElementById('searchInput');
+  const categoryFilter = document.getElementById('categoryFilter');
+  const statusFilter = document.getElementById('statusFilter');
+  const tbody = document.querySelector('#inventoryTable tbody');
+
+  let inventoryData = [];
+
+  function getStatus(quantity, reorderLevel) {
+    if (quantity <= reorderLevel / 2) return 'Low';
+    else if (quantity <= reorderLevel) return 'Reorder';
+    else return 'OK';
+  }
+
+  function getStatusClass(status) {
+    if (status === 'OK') return 'status-ok';
+    if (status === 'Reorder') return 'status-reorder';
+    if (status === 'Low') return 'status-low';
+    return '';
+  }
+
+  function renderTable() {
+    const searchText = searchInput.value.toLowerCase();
+    const categoryText = categoryFilter.value.toLowerCase();
+    const statusText = statusFilter.value.toLowerCase();
+
+    tbody.innerHTML = ''; // Clear current rows
+
+    for (const item of inventoryData) {
+      const productName = item.ProductName.toLowerCase();
+      const category = item.CategoryName.toLowerCase();
+      const status = getStatus(item.StockQuantity, item.ReorderLevel);
+
+      const matchesSearch = productName.includes(searchText);
+      const matchesCategory = !categoryText || category === categoryText;
+      const matchesStatus = !statusText || status.toLowerCase() === statusText;
+
+      if (matchesSearch && matchesCategory && matchesStatus) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${item.ProductName}</td>
+          <td>${item.CategoryName}</td>
+          <td>${item.StockQuantity}</td>
+          <td>${item.ReorderLevel}</td>
+          <td class="${getStatusClass(status)}">${status}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+  }
+
+  async function fetchInventory() {
+    try {
+      const response = await fetch('http://localhost:3000/api/inventory');
+      if (!response.ok) throw new Error('Network response was not ok');
+      inventoryData = await response.json();
+      renderTable();
+    } catch (error) {
+      console.error('Failed to fetch inventory data:', error);
+      tbody.innerHTML = '<tr><td colspan="5">Failed to load data.</td></tr>';
+    }
+  }
+
+  searchInput.addEventListener('input', renderTable);
+  categoryFilter.addEventListener('change', renderTable);
+  statusFilter.addEventListener('change', renderTable);
+
+  fetchInventory(); // Load data on page load
+</script>
+
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>View Past Sales</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: url('web blue.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      margin: 0;
+      padding: 20px;
+      position: relative;
+    }
+
+    .branding {
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      color: white;
+    }
+
+    .branding h1 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: bold;
+      margin: 0;
+      font-size: 28px;
+    }
+
+    .branding p {
+      margin: 0;
+      font-size: 14px;
+      font-style: italic;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .filter-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .filter-box {
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 16px;
+      padding: 15px;
+      flex: 1 1 180px;
+      min-width: 180px;
+    }
+
+    .filter-box label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    select, input[type="date"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 12px;
+      border: 2px solid #66b2ff;
+      background-color: rgba(0, 0, 0, 0.5);
+      color: white;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      height: 40px;
+      box-sizing: border-box;
+      transition: border-color 0.3s ease, background-color 0.3s ease;
+    }
+
+    select option {
+      background-color: #1c1c1c;
+      color: white;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+    }
+
+    select:focus, input[type="date"]:focus {
+      border-color: #3399ff;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    table {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      border-collapse: collapse;
+      color: white;
+    }
+
+    th, td {
+      padding: 10px;
+      border: 1px solid white;
+      text-align: left;
+    }
+
+    th {
+      background-color: rgba(255,255,255,0.1);
+    }
+
+    tr:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-text {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 13px;
+      color: white;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="branding">
+    <h1>Inventra</h1>
+    <p>Smart Inventory & Sales Management System</p>
+  </div>
+
+  <h1>View Past Sales</h1>
+
+  <div class="filter-section">
+    <div class="filter-box">
+      <label for="filter-date">Date:</label>
+      <input type="date" id="filter-date" onchange="applyFilters()">
+    </div>
+
+    <div class="filter-box">
+      <label for="filter-month">Month:</label>
+      <select id="filter-month" onchange="applyFilters()">
+        <option value="">All</option>
+        <option value="01">January</option>
+        <option value="02">February</option>
+        <option value="03">March</option>
+        <option value="04">April</option>
+        <option value="05">May</option>
+        <option value="06">June</option>
+        <option value="07">July</option>
+        <option value="08">August</option>
+        <option value="09">September</option>
+        <option value="10">October</option>
+        <option value="11">November</option>
+        <option value="12">December</option>
+      </select>
+    </div>
+
+    <div class="filter-box">
+      <label for="filter-year">Year:</label>
+      <select id="filter-year" onchange="applyFilters()">
+        <option value="">All</option>
+        <option value="2025">2025</option>
+        <option value="2024">2024</option>
+        <option value="2023">2023</option>
+      </select>
+    </div>
+  </div>
+
+  <table id="sales-table">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Invoice #</th>
+        <th>Customer</th>
+        <th>Amount</th>
+        <th>Category</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>2025-05-30</td>
+        <td>INV001</td>
+        <td>Ali</td>
+        <td>Rs. 5000</td>
+        <td>Electronics</td>
+      </tr>
+      <tr>
+        <td>2025-05-29</td>
+        <td>INV002</td>
+        <td>Sara</td>
+        <td>Rs. 3000</td>
+        <td>Clothing</td>
+      </tr>
+      <tr>
+        <td>2024-04-20</td>
+        <td>INV003</td>
+        <td>Ahmed</td>
+        <td>Rs. 1500</td>
+        <td>Groceries</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="footer-text">
+    © 2025 Bahria University, Karachi Campus
+  </div>
+
+  <script>
+    function applyFilters() {
+      const dateFilter = document.getElementById('filter-date').value;
+      const monthFilter = document.getElementById('filter-month').value;
+      const yearFilter = document.getElementById('filter-year').value;
+
+      const rows = document.querySelectorAll('#sales-table tbody tr');
+      rows.forEach(row => {
+        const date = row.cells[0].textContent.trim();
+        const rowDate = new Date(date);
+        const rowMonth = String(rowDate.getMonth() + 1).padStart(2, '0');
+        const rowYear = String(rowDate.getFullYear());
+
+        let visible = true;
+
+        if (dateFilter && date !== dateFilter) visible = false;
+        if (monthFilter && rowMonth !== monthFilter) visible = false;
+        if (yearFilter && rowYear !== yearFilter) visible = false;
+
+        row.style.display = visible ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Users List - Inventra Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: url('web blue.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      min-height: 100vh;
+      padding: 100px 20px 60px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 36px;
+      margin-bottom: 40px;
+      color: #f7f9fa;
+      text-shadow: 0 0 8px rgba(75, 192, 255, 0.8);
+      text-align: center;
+      max-width: 900px;
+      width: 100%;
+      user-select: none;
+    }
+
+    .controls {
+      max-width: 900px;
+      width: 100%;
+      display: flex;
+      gap: 15px;
+      justify-content: flex-end;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .controls label {
+      font-weight: 600;
+      font-size: 16px;
+      color: #b3e5ff;
+      user-select: none;
+      align-self: center;
+    }
+
+    .search-container {
+      flex: 1 1 250px;
+    }
+
+    input[type="text"], select#roleFilter {
+      width: 100%;
+      padding: 12px 20px;
+      font-size: 14px;
+      border-radius: 20px;
+      border: none;
+      background: rgba(255, 255, 255, 0.9);
+      color: #333;
+      font-weight: 600;
+      box-sizing: border-box;
+      transition: box-shadow 0.3s ease;
+    }
+
+    input[type="text"]::placeholder {
+      color: #666;
+      font-weight: 400;
+    }
+
+    input[type="text"]:focus,
+    select#roleFilter:focus {
+      outline: none;
+      box-shadow: 0 0 6px #81d4fa;
+      background-color: white;
+    }
+
+    select#roleFilter {
+      appearance: none;
+      background-image: url('data:image/svg+xml;utf8,<svg fill="%23333" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+      background-repeat: no-repeat;
+      background-position: right 15px center;
+      background-size: 16px;
+      cursor: pointer;
+      min-width: 160px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 900px;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      user-select: none;
+      font-feature-settings: "liga", "kern";
+      color: white;
+      font-weight: 500;
+    }
+
+    thead {
+      background-color: rgba(0, 43, 91, 0.85);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.03em;
+      color: #b3e5ff;
+    }
+
+    th, td {
+      padding: 16px 22px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      font-size: 15px;
+    }
+
+    tbody tr:hover {
+      background-color: rgba(75, 192, 255, 0.25);
+      cursor: default;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: rgba(255 255 255 / 0.07);
+    }
+
+    .footer-label {
+      position: fixed;
+      bottom: 15px;
+      right: 20px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      color: #b3e5ff;
+      font-size: 14px;
+      opacity: 0.7;
+      user-select: none;
+      text-shadow: 0 0 6px rgba(75, 192, 255, 0.7);
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 100px 10px 60px 10px;
+      }
+
+      header {
+        font-size: 28px;
+        margin-bottom: 30px;
+      }
+
+      th, td {
+        padding: 12px 10px;
+        font-size: 14px;
+      }
+
+      .controls {
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .search-container {
+        flex: 1 1 100%;
+        max-width: 400px;
+      }
+
+      select#roleFilter {
+        min-width: unset;
+        width: 100%;
+        max-width: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>Users List</header>
+
+  <div class="controls">
+    <div class="search-container">
+      <label for="nameSearch" style="display:none;">Search by Name</label>
+      <input type="text" id="nameSearch" placeholder="Search by Name..." aria-label="Search users by name" />
+    </div>
+
+    <label for="roleFilter">Filter by Role:</label>
+    <select id="roleFilter" aria-label="Filter users by role">
+      <option value="all" selected>All</option>
+      <option value="2">Inventory Manager</option>
+      <option value="3">Sales Staff</option>
+    </select>
+  </div>
+
+  <table id="usersTable" aria-describedby="Users list table">
+    <thead>
+      <tr>
+        <th>User ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Created On</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Dynamic rows from API -->
+    </tbody>
+  </table>
+
+  <div class="footer-label">Inventra</div>
+
+<script>
+  const roleMap = {
+    1: "Admin",
+    2: "Inventory Manager",
+    3: "Sales Staff"
+  };
+
+  async function fetchUsers() {
+  try {
+    const response = await fetch('http://localhost:3000/api/admin/users');
+    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+
+    const users = await response.json();
+
+    // Filter out Admins (RoleID 1)
+    const filteredUsers = users.filter(user => user.RoleID !== 1);
+
+    const tbody = document.querySelector('#usersTable tbody');
+    tbody.innerHTML = ''; // Clear previous rows
+
+    filteredUsers.forEach(user => {
+      const tr = document.createElement('tr');
+      tr.setAttribute('data-role', String(user.RoleID));
+      tr.innerHTML = `
+        <td>${user.UserID ?? '-'}</td>
+        <td>${user.UserName ?? '-'}</td>
+        <td>${user.Email ?? '-'}</td>
+        <td>${roleMap[user.RoleID] ?? 'Unknown'}</td>
+        <td>${user.Status ? 'Active' : 'Inactive'}</td>
+        <td>${formatDate(user.CreatedOn)}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    filterTable(); // apply current filters
+  } catch (err) {
+    console.error('Failed to fetch users:', err);
+    alert("Unable to load user data. Check console for details.");
+  }
+}
+
+
+  function formatDate(dateString) {
+    if (!dateString) return '-';
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', {
+      year: 'numeric', month: 'short', day: 'numeric'
+    });
+  }
+
+  function filterTable() {
+    const searchValue = document.getElementById('nameSearch').value.toLowerCase();
+    const roleValue = document.getElementById('roleFilter').value;
+
+    const rows = document.querySelectorAll('#usersTable tbody tr');
+    rows.forEach(row => {
+      const name = row.cells[1].textContent.toLowerCase();
+      const role = row.getAttribute('data-role');
+
+      const matchesName = name.includes(searchValue);
+      const matchesRole = (roleValue === 'all') || (role === roleValue);
+
+      row.style.display = (matchesName && matchesRole) ? '' : 'none';
+    });
+  }
+
+  document.getElementById('nameSearch').addEventListener('input', filterTable);
+  document.getElementById('roleFilter').addEventListener('change', filterTable);
+
+  // Start fetching data when page loads
+  fetchUsers();
+</script>
+
+</body>
+</html>

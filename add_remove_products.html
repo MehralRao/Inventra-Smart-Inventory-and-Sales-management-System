@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add or Remove Product</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: url('web blue.jpg') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: white;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      padding: 20px 30px;
+    }
+    .branding h1 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: bold;
+      margin: 0;
+      font-size: 28px;
+    }
+    .branding p {
+      margin: 0;
+      font-size: 14px;
+      font-style: italic;
+    }
+    #logoutBtn {
+      margin-left: auto;
+      padding: 8px 15px;
+      font-size: 14px;
+      cursor: pointer;
+      border-radius: 5px;
+      border: none;
+      background-color: #ff4b5c;
+      color: white;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+    #logoutBtn:hover {
+      background-color: #e03e4e;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+    .form-box {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 30px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 450px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .form-box h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 22px;
+    }
+    .input-field {
+      width: 100%;
+      padding: 12px 18px;
+      margin-bottom: 15px;
+      border-radius: 20px;
+      border: none;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #333;
+      box-sizing: border-box;
+    }
+    .btn-group {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 10px;
+    }
+    .btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      color: white;
+      background-color: #007BFF;
+      transition: background-color 0.3s ease;
+    }
+    .btn:hover {
+      background-color: #0056b3;
+    }
+    .footer-text {
+      text-align: center;
+      padding: 15px;
+      font-size: 12px;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="branding">
+      <h1>Inventra</h1>
+      <p>Smart Inventory & Sales Management System</p>
+    </div>
+    <button id="logoutBtn">Logout</button>
+  </header>
+
+  <main>
+    <div class="form-box">
+      <h2>Add or Remove Product</h2>
+      <input type="text" class="input-field" id="productName" placeholder="Product Name" />
+      <input type="text" class="input-field" id="productId" placeholder="Product ID or SKU" />
+      <input type="number" class="input-field" id="quantity" placeholder="Quantity" />
+      <input type="text" class="input-field" id="category" placeholder="Category" />
+      <div class="btn-group">
+        <button class="btn" onclick="addProduct()">Add</button>
+        <button class="btn" onclick="removeProduct()">Remove</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="footer-text">
+    © 2025 Bahria University, Karachi Campus
+  </div>
+
+  <script>
+    // Backend API base URL
+    const apiBase = 'http://localhost:3000/api/inventory';
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      // Optionally clear session or tokens here
+      window.location.href = 'project.html';
+    });
+
+    async function addProduct() {
+      const productName = document.getElementById('productName').value.trim();
+      const quantityStr = document.getElementById('quantity').value.trim();
+      const categoryName = document.getElementById('category').value.trim();
+
+      const quantity = parseInt(quantityStr, 10);
+      if (!productName || !quantityStr || !categoryName || isNaN(quantity) || quantity <= 0) {
+        alert("Please fill in all required fields with valid values.");
+        return;
+      }
+
+      const product = {
+        productName,
+        categoryName,
+        quantity,
+        price: 100,       // Placeholder, you can add a price input later
+        reorderLevel: 5   // Default reorder level
+      };
+
+      try {
+        const res = await fetch(`${apiBase}/inventory`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(product)
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          alert("Product added successfully!");
+          // Optionally clear input fields here
+          document.getElementById('productName').value = '';
+          document.getElementById('quantity').value = '';
+          document.getElementById('category').value = '';
+        } else {
+          alert("Failed to add product: " + (data.message || JSON.stringify(data)));
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Server error while adding product.");
+      }
+    }
+
+    async function removeProduct() {
+      const productId = document.getElementById('productId').value.trim();
+
+      if (!productId) {
+        alert("Please enter Product ID to remove.");
+        return;
+      }
+
+      try {
+        const res = await fetch(`${apiBase}/inventory/${encodeURIComponent(productId)}`, {
+          method: 'DELETE'
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          alert("Product removed successfully!");
+          document.getElementById('productId').value = '';
+        } else {
+          alert("Failed to remove product: " + (data.message || JSON.stringify(data)));
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Server error while removing product.");
+      }
+    }
+  </script>
+</body>
+</html>

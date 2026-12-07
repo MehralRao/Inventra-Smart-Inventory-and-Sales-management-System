@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Information</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: url('web blue.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      margin: 0;
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      max-width: 300px;
+      margin: 0 auto 20px auto;
+      text-align: center;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 12px;
+      border: 2px solid #66b2ff;
+      background-color: rgba(0, 0, 0, 0.5);
+      color: white;
+      outline: none;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 10px;
+      border-collapse: collapse;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    th, td {
+      padding: 10px;
+      border: 1px solid white;
+      text-align: left;
+    }
+
+    th {
+      background-color: rgba(255,255,255,0.1);
+    }
+
+    tr:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    #brand {
+      position: fixed;
+      bottom: 10px;
+      right: 20px;
+      font-weight: bold;
+      font-size: 18px;
+      color: lightblue;
+    }
+  </style>
+</head>
+<body>
+  <h1>Manage Customer Information</h1>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search by name..." onkeyup="filterTable()">
+  </div>
+
+  <table id="customerTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Ali Khan</td>
+        <td>ali@example.com</td>
+        <td>03001234567</td>
+      </tr>
+      <tr>
+        <td>Sara Ahmed</td>
+        <td>sara@example.com</td>
+        <td>03004567890</td>
+      </tr>
+      <tr>
+        <td>Ahmed Raza</td>
+        <td>ahmed@example.com</td>
+        <td>03111234567</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div id="brand">Inventra</div>
+
+  <script>
+    function filterTable() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const rows = document.querySelectorAll("#customerTable tbody tr");
+
+      rows.forEach(row => {
+        const name = row.cells[0].textContent.toLowerCase();
+        row.style.display = name.includes(input) ? "" : "none";
+      });
+    }
+  </script>
+</body>
+</html>

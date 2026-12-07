@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Deactivate Users - Inventra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: url('web blue.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+    }
+
+    .branding {
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      color: white;
+    }
+
+    .branding h1 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: bold;
+      margin: 0;
+      font-size: 28px;
+    }
+
+    .branding p {
+      margin: 0;
+      font-size: 14px;
+      font-style: italic;
+    }
+
+    h2.page-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-shadow: 1px 1px 5px #000;
+    }
+
+    .deactivate-container {
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+      border-radius: 15px;
+      padding: 30px;
+      width: 100%;
+      max-width: 900px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+
+    .filter-section {
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: 500;
+      margin-right: 10px;
+      font-size: 14px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 20px;
+      border: none;
+      font-size: 14px;
+      color: #333;
+    }
+
+    table {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      border-collapse: collapse;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 20px;
+    }
+
+    th, td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+      color: #333;
+      font-size: 14px;
+    }
+
+    th {
+      background-color: #e1ecf7;
+      color: #0b3d91;
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    button.toggle-btn {
+      background: #007BFF;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    button.toggle-btn.inactive {
+      background: #d32f2f;
+    }
+
+    button.toggle-btn:hover {
+      opacity: 0.9;
+    }
+
+    .footer-text {
+      position: absolute;
+      bottom: 15px;
+      font-size: 12px;
+      color: white;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="branding">
+    <h1>Inventra</h1>
+    <p>Smart Inventory & Sales Management System</p>
+  </div>
+
+  <!-- Page Title Above the Box -->
+  <h2 class="page-title">Deactivate Users</h2>
+
+  <div class="deactivate-container">
+    <div class="filter-section">
+      <label for="roleFilter">Filter by Role:</label>
+      <select id="roleFilter" onchange="filterTable()">
+        <option value="all">All</option>
+        <option value="manager">Manager</option>
+        <option value="employee">Employee</option>
+      </select>
+    </div>
+
+    <table id="userTable">
+      <thead>
+        <tr>
+          <th>User ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-role="manager">
+          <td>U001</td>
+          <td>Sarah Ahmed</td>
+          <td>sarah@inventra.com</td>
+          <td>Manager</td>
+          <td class="status">Active</td>
+          <td><button class="toggle-btn" onclick="toggleStatus(this)">Deactivate</button></td>
+        </tr>
+        <tr data-role="employee">
+          <td>U002</td>
+          <td>Ali Raza</td>
+          <td>ali@inventra.com</td>
+          <td>Employee</td>
+          <td class="status">Active</td>
+          <td><button class="toggle-btn" onclick="toggleStatus(this)">Deactivate</button></td>
+        </tr>
+        <tr data-role="manager">
+          <td>U003</td>
+          <td>Maria Khan</td>
+          <td>maria@inventra.com</td>
+          <td>Manager</td>
+          <td class="status">Inactive</td>
+          <td><button class="toggle-btn inactive" onclick="toggleStatus(this)">Activate</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer-text">
+    © 2025 Bahria University, Karachi Campus
+  </div>
+
+  <script>
+    function filterTable() {
+      const selectedRole = document.getElementById('roleFilter').value;
+      const rows = document.querySelectorAll('#userTable tbody tr');
+
+      rows.forEach(row => {
+        const role = row.getAttribute('data-role');
+        row.style.display = (selectedRole === 'all' || selectedRole === role) ? '' : 'none';
+      });
+    }
+
+    function toggleStatus(button) {
+      const row = button.closest('tr');
+      const statusCell = row.querySelector('.status');
+      const isActive = statusCell.textContent.trim() === 'Active';
+
+      if (isActive) {
+        statusCell.textContent = 'Inactive';
+        button.textContent = 'Activate';
+        button.classList.add('inactive');
+      } else {
+        statusCell.textContent = 'Active';
+        button.textContent = 'Deactivate';
+        button.classList.remove('inactive');
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Add User - Inventra Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: url('web blue.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: white;
+    }
+
+    .branding {
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      color: white;
+      user-select: none;
+    }
+    .branding h1 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: bold;
+      margin: 0;
+      font-size: 28px;
+    }
+    .branding p {
+      margin: 0;
+      font-size: 14px;
+      font-style: italic;
+    }
+
+    .form-container {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 40px 30px;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 450px;
+      box-sizing: border-box;
+      text-align: center;
+      color: white;
+      user-select: none;
+    }
+
+    .form-container h2 {
+      margin-bottom: 30px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 14px;
+      color: #ddd;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"],
+    select {
+      background: rgba(255, 255, 255, 0.9);
+      border: none;
+      border-radius: 20px;
+      padding: 12px 20px;
+      width: 100%;
+      margin-bottom: 20px;
+      color: #333;
+      font-size: 14px;
+      box-sizing: border-box;
+      appearance: none;
+      outline: none;
+      transition: box-shadow 0.3s ease;
+    }
+    select {
+      background-image: url('data:image/svg+xml;utf8,<svg fill="%23333" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+      background-repeat: no-repeat;
+      background-position: right 15px center;
+      background-size: 16px;
+      cursor: pointer;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    input[type="tel"]:focus,
+    select:focus {
+      box-shadow: 0 0 6px 2px #007BFF;
+      background: white;
+    }
+
+    /* Flex container for phone input + country code */
+    .phone-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .phone-group select {
+      flex: 1;
+      padding-left: 15px;
+      border-radius: 20px;
+    }
+    .phone-group input[type="tel"] {
+      flex: 2;
+      border-radius: 20px;
+      padding-left: 20px;
+    }
+
+    button.submit-btn {
+      background-color: #007BFF;
+      border: none;
+      padding: 14px;
+      width: 100%;
+      border-radius: 30px;
+      font-size: 16px;
+      color: white;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background-color 0.3s ease;
+      user-select: none;
+    }
+    button.submit-btn:hover {
+      background-color: #0056b3;
+    }
+
+    .footer-text {
+      position: absolute;
+      bottom: 15px;
+      font-size: 12px;
+      color: white;
+      width: 100%;
+      text-align: center;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="branding">
+    <h1>Inventra</h1>
+    <p>Smart Inventory & Sales Management System</p>
+  </div>
+
+  <div class="form-container" role="main" aria-label="Add new user form">
+    <h2>Add New User</h2>
+
+    <label for="userName">Full Name</label>
+    <input type="text" id="userName" placeholder="Enter full name" required />
+
+    <label for="userEmail">Email Address</label>
+    <input type="email" id="userEmail" placeholder="Enter email address" required />
+
+    <label for="userPassword">Password</label>
+    <input type="password" id="userPassword" placeholder="Enter password" required />
+
+    <label for="userRole">Select Role</label>
+    <select id="userRole" required>
+      <option value="" disabled selected>Select role</option>
+      <option value="Sales Staff">Sales Staff</option>
+      <option value="Inventory Manager">Inventory Manager</option>
+    </select>
+
+    <label for="countryCode">Country Code</label>
+    <div class="phone-group">
+      <select id="countryCode" required>
+        <option value="+92" selected>🇵🇰 +92 Pakistan</option>
+        <option value="+966">🇸🇦 +966 KSA</option>
+        <option value="+91">🇮🇳 +91 India</option>
+        <option value="+971">🇦🇪 +971 UAE</option>
+      </select>
+      <input type="tel" id="userPhone" placeholder="Enter phone number" required />
+    </div>
+
+    <button class="submit-btn" type="button" onclick="addUser()">Create User</button>
+  </div>
+
+  <div class="footer-text">© 2025 Bahria University, Karachi Campus</div>
+
+  <script>
+    async function addUser() {
+      const username = document.getElementById('userName').value.trim();
+      const email = document.getElementById('userEmail').value.trim();
+      const password = document.getElementById('userPassword').value.trim();
+      const role = document.getElementById('userRole').value;
+      const countryCode = document.getElementById('countryCode').value;
+      const phone = document.getElementById('userPhone').value.trim();
+
+      if (!username || !email || !password || !role || !phone) {
+        alert('Please fill in all fields.');
+        return;
+      }
+
+      try {
+        const response = await fetch('http://localhost:3000/api/admin/users', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            username,
+            email,
+            password,
+            role,
+            phone: countryCode + phone
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || 'Failed to add user');
+        }
+
+        alert('User added successfully!');
+
+        // Redirect to admin login page after successful signup
+        window.location.href = 'admin.html';  // Change this path if needed
+
+        // Optional: clear form fields
+        document.getElementById('userName').value = '';
+        document.getElementById('userEmail').value = '';
+        document.getElementById('userPassword').value = '';
+        document.getElementById('userRole').selectedIndex = 0;
+        document.getElementById('countryCode').selectedIndex = 0;
+        document.getElementById('userPhone').value = '';
+
+      } catch (error) {
+        alert('Error: ' + error.message);
+      }
+    }
+  </script>
+</body>
+</html>

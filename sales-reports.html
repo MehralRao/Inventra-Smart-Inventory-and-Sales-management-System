@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>View Sales Reports - Inventra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto+Slab:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 40px 20px;
+      color: #333;
+    }
+
+    header {
+      font-family: 'Roboto Slab', serif;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 30px;
+      text-align: center;
+      color: #0b3d91;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      max-width: 800px;
+      margin: 0 auto 30px auto;
+      justify-content: center;
+    }
+
+    .filters select, .filters input, .filters button {
+      padding: 10px;
+      font-size: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .filters button {
+      background-color: #0b3d91;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      border: none;
+    }
+
+    .filters button:hover {
+      background-color: #08306b;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      margin: auto;
+      max-width: 1000px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+    }
+
+    th, td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      background-color: #0b3d91;
+      color: white;
+      font-weight: 600;
+    }
+
+    .footer-label {
+      position: fixed;
+      bottom: 15px;
+      right: 20px;
+      font-family: 'Roboto Slab', serif;
+      font-weight: 600;
+      color: #0b3d91;
+      font-size: 12px;
+      opacity: 0.7;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <header>Sales Reports</header>
+
+  <div class="filters">
+    <input type="date" id="dateFilter" />
+    <select id="categoryFilter">
+      <option value="">All Categories</option>
+      <option value="electronics">Electronics</option>
+      <option value="groceries">Groceries</option>
+      <option value="fashion">Fashion</option>
+    </select>
+    <select id="currencyFilter">
+      <option value="">All Currencies</option>
+      <option value="$">USD ($)</option>
+      <option value="₨">PKR (₨)</option>
+      <option value="€">EUR (€)</option>
+    </select>
+    <button onclick="filterSales()">Filter</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Product</th>
+        <th>Category</th>
+        <th>Units Sold</th>
+        <th>Total Revenue</th>
+      </tr>
+    </thead>
+    <tbody id="salesTableBody">
+      <tr>
+        <td>2025-05-25</td>
+        <td>Wireless Mouse</td>
+        <td>Electronics</td>
+        <td>45</td>
+        <td>$900</td>
+      </tr>
+      <tr>
+        <td>2025-05-27</td>
+        <td>Leather Wallet</td>
+        <td>Fashion</td>
+        <td>30</td>
+        <td>$600</td>
+      </tr>
+      <tr>
+        <td>2025-05-27</td>
+        <td>Men’s Shirt</td>
+        <td>Fashion</td>
+        <td>20</td>
+        <td>₨3000</td>
+      </tr>
+      <tr>
+        <td>2025-05-27</td>
+        <td>Organic Apples</td>
+        <td>Groceries</td>
+        <td>100</td>
+        <td>€150</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="footer-label">Inventra</div>
+
+  <script>
+    function filterSales() {
+      const dateFilter = document.getElementById('dateFilter').value;
+      const categoryFilter = document.getElementById('categoryFilter').value.toLowerCase();
+      const currencyFilter = document.getElementById('currencyFilter').value;
+      const rows = document.querySelectorAll('#salesTableBody tr');
+
+      rows.forEach(row => {
+        const date = row.children[0].textContent.trim();
+        const category = row.children[2].textContent.toLowerCase().trim();
+        const revenue = row.children[4].textContent.trim();
+
+        const matchesDate = !dateFilter || date === dateFilter;
+        const matchesCategory = !categoryFilter || category === categoryFilter;
+        const matchesCurrency = !currencyFilter || revenue.startsWith(currencyFilter);
+
+        row.style.display = (matchesDate && matchesCategory && matchesCurrency) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
